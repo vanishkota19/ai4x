@@ -1,0 +1,37 @@
+{
+  "name": "salesforce-login-bdd-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enterprise UI automation framework for the Salesforce login page using Playwright, TypeScript, Cucumber BDD, Page Object Model, and Allure reporting.",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "npm run test:base -- --parallel 4",
+    "test:smoke": "npm run test:base -- --tags @smoke --parallel 4",
+    "test:regression": "npm run test:base -- --tags @regression --parallel 4",
+    "test:base": "cross-env NODE_OPTIONS=\"-r ts-node/register\" cucumber-js --config cucumber.config.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.0.0",
+    "@eslint/js": "^9.0.0",
+    "@types/node": "^22.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "allure-commandline": "^2.30.0",
+    "allure-cucumberjs": "^3.0.0",
+    "allure-js-commons": "^3.0.0",
+    "cross-env": "^7.0.3",
+    "dotenv": "^16.4.0",
+    "eslint": "^9.0.0",
+    "playwright": "^1.49.0",
+    "prettier": "^3.3.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.6.0"
+  }
+}

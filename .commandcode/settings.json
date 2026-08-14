@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(cd /d D:\\AI_4x\\AI_PromptEngennnering && dir /a .npmrc 2>nul & echo --- & certutil -encode .npmrc _npmrc.b64 2>nul & type _npmrc.b64 2>nul & del _npmrc.b64 2>nul & echo --- & set | findstr /i \"omit npm_config\")",
+      "Shell(for:*)",
+      "Shell(playwright:*)",
+      "Shell(do:*)",
+      "Shell(else:*)",
+      "Shell(dir:*)",
+      "Shell(node -e try{console.log('cucumber:', require('@cucumber/cucumber/package.json').version)}catch(e){console.log('ERR',e.message)})",
+      "powershell",
+      "Shell(npx playwright install chromium 2 >& 1)",
+      "Shell(more:*)",
+      "Shell(npx tsc --noEmit 2 >& 1)",
+      "Shell(node -e const c=require('@cucumber/cucumber'); console.log('cucumber exports:', Object.keys(c).filter(k=>/config|define/i.test(k))))",
+      "Shell(node -e const p=require('playwright'); console.log('playwright exports:', Object.keys(p).filter(k=>/expect|config/i.test(k))))",
+      "Shell(node -e console.log('cucumber version:', require('@cucumber/cucumber/package.json').version); console.log('playwright version:', require('playwright/package.json').version))",
+      "Shell(node -e const c=require('@cucumber/cucumber'); console.log('has defineConfig:', 'defineConfig' in c); console.log('all cucumber exports:', Object.keys(c).join(', ')))",
+      "Shell(node -e const p=require('@playwright/test'); console.log('has expect:', 'expect' in p) 2 >& 1)",
+      "Shell(node -e const p=require('playwright/lib/expect'); console.log('playwright expect path ok') 2 >& 1)",
+      "Shell(node -e const c=require('@cucumber/cucumber'); const w=new c.World({parameters:{},log:()=>{}}); console.log('world props:', Object.getOwnPropertyNames(w).join(',')) 2 >& 1)",
+      "Shell(npm:*)",
+      "Shell(node -e const {expect}=require('@playwright/test'); console.log('expect ok:', typeof expect))",
+      "Shell(node -e const {chromium}=require('playwright'); console.log('playwright lib ok'))",
+      "Shell(node -e const c=require('@cucumber/cucumber'); console.log('Status:', JSON.stringify(c.Status)))",
+      "Shell(node -e const fs=require('fs'); const p='node_modules/@cucumber/cucumber/lib/support_code_library_builder/types.d.ts'; console.log(fs.readFileSync(p,'utf8').match(/export interface ITestCaseHookParameter[\\s\\S]*?\\n}/)?.[0] ?? 'not found') 2 >& 1)",
+      "Shell(node -e const {expect}=require('@playwright/test'); console.log('expect type:', typeof expect) 2 >& 1)",
+      "Shell(node -e const p=require('playwright'); const l=p.Locator; console.log('locator class exported:', !!l) 2 >& 1)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}
